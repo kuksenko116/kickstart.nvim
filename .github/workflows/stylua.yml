@@ -1,17 +1,18 @@
 # Check Lua Formatting
 name: Check Lua Formatting
-on: pull_request_target
+# Run only after merge (push) to master. Test locally before opening PRs.
+on:
+  push:
+    branches: [master]
 
 jobs:
   stylua-check:
-    if: github.repository == 'nvim-lua/kickstart.nvim'
+    if: github.repository == 'kuksenko116/kickstart.nvim'
     name: Stylua Check
     runs-on: ubuntu-latest
     steps:
       - name: Checkout Code
         uses: actions/checkout@v2
-        with:
-          ref: ${{ github.event.pull_request.head.sha }}
       - name: Stylua Check
         uses: JohnnyMorganz/stylua-action@v3
         with:
